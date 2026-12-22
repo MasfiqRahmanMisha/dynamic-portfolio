@@ -1,0 +1,421 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masfiq Rahman Misha</title>
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container nav-container">
+
+            <a href="#home" class="logo" id="logo">Masfiq<span>.</span></a>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <div class="container hero-container">
+
+            <div class="hero-content">
+                <h4>Hello, I'm</h4>
+
+                <h1 id="name">Masfiq Rahman Misha</h1>
+                <h1 class="hero-title" id="heroTitle">Front-End Developer &amp; Designer</h1>
+
+                <p id="heroIntro"></p>
+
+                <div class="hero-actions">
+                    <a href="#" class="btn btn-primary" id="cvBtn" download hidden>
+                        <i class="fas fa-download"></i>
+                        Download CV
+                    </a>
+                    <a href="#projects" class="btn btn-outline">
+                        View Projects
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="code-card" aria-hidden="true">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <pre id="codeCard"></pre>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PROFILE LINKS -->
+    <section class="profile-links-section">
+        <div class="container">
+            <div class="profile-links" id="socialLinks"></div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="services">
+
+        <div class="container">
+
+            <div class="section-header">
+                <h2>Services</h2>
+                <p>Designing clean scalable responsive websites and Graphics</p>
+            </div>
+
+            <div class="services-grid">
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>Website and App UI/UX Design</h3>
+                    <p>
+                        Clean, user-focused layouts with clear structure,
+                        smooth navigation, and strong visual hierarchy.
+                    </p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Modern layouts</li>
+                        <li><i class="fas fa-check"></i> Responsive design</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Frontend Development With Creativity</h3>
+                    <p>
+                        Responsive &amp; unique interfaces using HTML, CSS,
+                        and JavaScript for clean performance.
+                    </p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Clean HTML/CSS</li>
+                        <li><i class="fas fa-check"></i> Smooth interactions</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3>Performance &amp; Responsiveness</h3>
+                    <p>
+                        Fast, mobile-first websites optimized
+                        for speed and accessibility.
+                    </p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Speed optimization</li>
+                        <li><i class="fas fa-check"></i> Asset efficiency</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon canva-icon">
+                        <img src="images/canva-logo.png" alt="Canva Logo">
+                    </div>
+                    <h3>Canva Design Solutions</h3>
+                    <p>
+                        Professional Canva designs for social media,
+                        branding, presentations, and marketing materials.
+                    </p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Custom templates</li>
+                        <li><i class="fas fa-check"></i> Easy editing</li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="projects">
+
+        <div class="container">
+
+            <div class="section-header">
+                <h2>My Projects</h2>
+                <p>Recently completed works that showcase my skills and creativity.</p>
+            </div>
+
+            <div class="project-tabs" role="group" aria-label="Filter projects">
+                <button class="tab-btn active" data-filter="full" aria-pressed="true">Full Project</button>
+                <button class="tab-btn" data-filter="app" aria-pressed="false">App UI</button>
+                <button class="tab-btn" data-filter="design" aria-pressed="false">Normal Design</button>
+                <button class="tab-btn" data-filter="frontend" aria-pressed="false">System's Front End</button>
+            </div>
+
+            <div id="projectsView"></div>
+
+        </div>
+
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="experience">
+        <div class="container">
+
+            <div class="section-header">
+                <h2>Experience</h2>
+                <p>Where I have worked and what I built there.</p>
+            </div>
+
+            <div class="timeline" id="experienceList"></div>
+
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements" class="achievements">
+        <div class="container">
+
+            <div class="section-header">
+                <h2>Achievements</h2>
+                <p>Awards, certificates and milestones.</p>
+            </div>
+
+            <div class="ach-grid" id="achievementList"></div>
+
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+
+        <div class="container">
+
+            <div class="section-header">
+                <h2>About Me</h2>
+                <p id="aboutText"></p>
+            </div>
+
+            <div class="approach">
+
+                <h3>My Approach</h3>
+
+                <div class="flow-wrapper">
+                    <div class="flowchart">
+
+                        <div class="flow-card">
+                            <div class="flow-number">01</div>
+                            <div class="flow-icon"><i class="fas fa-user"></i></div>
+                            <h4>Understand <br> users &amp; goals</h4>
+                            <p>I research and understand user needs, problems and business goals.</p>
+                        </div>
+
+                        <div class="flow-arrow"><i class="fas fa-arrow-right"></i></div>
+
+                        <div class="flow-card">
+                            <div class="flow-number">02</div>
+                            <div class="flow-icon"><i class="fas fa-object-group"></i></div>
+                            <h4>Create clean <br> UI layouts</h4>
+                            <p>I design modern and user-friendly layouts with clarity and purpose.</p>
+                        </div>
+
+                        <div class="flow-arrow"><i class="fas fa-arrow-right"></i></div>
+
+                        <div class="flow-card">
+                            <div class="flow-number">03</div>
+                            <div class="flow-icon"><i class="fas fa-desktop"></i></div>
+                            <h4>Responsive <br> experiences</h4>
+                            <p>I build responsive interfaces that work smoothly on all devices.</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- STATS -->
+            <div class="stats">
+                <div class="stat"><h3>03+</h3><p>Years of Experience</p></div>
+                <div class="stat"><h3>05+</h3><p>Projects Completed</p></div>
+                <div class="stat"><h3>00</h3><p>Clients Served</p></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="skills">
+
+        <div class="container">
+
+            <div class="section-header">
+                <h2>My Skills</h2>
+                <p>Crafting seamless UI/UX and clean code</p>
+            </div>
+
+            <div class="skills-grid">
+
+                <div class="skill-category">
+                    <h3><i class="fas fa-layer-group"></i> Core Skills</h3>
+                    <ul>
+                        <li><i class="fas fa-pencil-ruler"></i> UI/UX Layout</li>
+                        <li><i class="fas fa-code"></i> Frontend Dev</li>
+                        <li><i class="fas fa-mobile-alt"></i> Responsive Web Design</li>
+                        <li><i class="fas fa-cubes"></i> Component-based Design</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3><i class="fab fa-html5"></i> Frontend Tech</h3>
+                    <ul>
+                        <li><i class="fab fa-html5"></i> HTML</li>
+                        <li><i class="fab fa-css3-alt"></i> CSS</li>
+                        <li><i class="fab fa-js"></i> JavaScript</li>
+                        <li><i class="fas fa-code"></i> Vercel</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3><i class="fas fa-pen-ruler"></i> Design Tools</h3>
+                    <ul>
+                        <li><i class="fab fa-figma"></i> Figma</li>
+                        <li><i class="fas fa-vector-square"></i> Canva</li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT + COMMENTS -->
+    <section id="contact" class="contact">
+        <div class="container">
+
+            <div class="section-header">
+                <h2>Contact</h2>
+                <p>Send a private message, or leave a public comment.</p>
+            </div>
+
+            <div class="contact-grid">
+
+                <form id="contactForm"
+                      action="https://formsubmit.co/masfiquerahman007@gmail.com"
+                      method="POST"
+                      class="comment-form">
+
+                    <h3>Private message</h3>
+
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_subject" value="New Portfolio Message">
+                    <input type="hidden" name="_template" value="table">
+
+                    <input type="text" name="name" placeholder="Your Name" aria-label="Your name" required>
+                    <input type="email" name="email" placeholder="Your Email" aria-label="Your email" required>
+                    <textarea name="message" placeholder="Write your message..." aria-label="Message" required></textarea>
+
+                    <button type="submit">Send Message</button>
+                    <p id="successMessage" role="status"></p>
+                </form>
+
+                <form id="commentForm" class="comment-form">
+
+                    <h3>Public comment</h3>
+
+                    <input type="text" name="cname" maxlength="60" placeholder="Your Name" aria-label="Your name" required>
+                    <textarea name="cmessage" maxlength="600" placeholder="Write a comment..." aria-label="Comment" required></textarea>
+
+                    <button type="submit">Post Comment</button>
+                    <p id="commentStatus" role="status"></p>
+                </form>
+
+            </div>
+
+            <h3 class="comments-title">Comments</h3>
+            <ul class="comment-list" id="commentList"></ul>
+
+        </div>
+    </section>
+
+    <!-- PROJECT DETAILS -->
+    <dialog id="detailView" class="detail" aria-labelledby="detailTitle">
+        <button type="button" class="dlg-close" id="detailClose" aria-label="Close details">&times;</button>
+        <div id="detailBody"></div>
+    </dialog>
+
+    <!-- IMAGE VIEWER -->
+    <dialog id="imageViewer" class="viewer" aria-label="Image preview">
+        <button type="button" class="dlg-close" id="closeViewer" aria-label="Close">&times;</button>
+        <button type="button" class="v-nav prev" id="viewerPrev" aria-label="Previous image">&#8249;</button>
+        <figure>
+            <img id="viewerImg" src="" alt="">
+            <figcaption id="viewerCap"></figcaption>
+        </figure>
+        <button type="button" class="v-nav next" id="viewerNext" aria-label="Next image">&#8250;</button>
+    </dialog>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-content">
+
+                <div class="footer-logo">
+                    <h3>M<span>.</span></h3>
+                    <p id="footerText"></p>
+                </div>
+
+                <div class="footer-social" id="footerSocial"></div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    &copy; 2026 All rights reserved |
+                    Designed by Masfiq |
+                    <a href="admin.html" class="admin-link">Admin</a>
+                </p>
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="supabase-config.js"></script>
+    <script src="seed.js"></script>
+    <script src="common.js"></script>
+    <script src="store.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
