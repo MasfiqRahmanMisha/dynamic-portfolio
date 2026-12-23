@@ -1221,3 +1221,123 @@ dialog.viewer figcaption{ font-size:14px; color:#d1d5db; min-height:1.4em; text-
     0%,100%{ opacity:0.7; }
     50%{ opacity:1; }
 }
+
+
+/* ===================== THEME TOGGLE ===================== */
+.nav-tools{ display:flex; align-items:center; gap:10px; }
+.theme-toggle{
+    width:40px; height:40px; border-radius:50%;
+    border:1px solid var(--line); background:transparent; color:var(--ink);
+    display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
+    transition:border-color .2s, color .2s, background .2s;
+}
+.theme-toggle:hover{ border-color:var(--indigo); color:var(--indigo); }
+.theme-toggle .ico-moon{ display:none; }
+html[data-theme="dark"] .theme-toggle .ico-sun{ display:none; }
+html[data-theme="dark"] .theme-toggle .ico-moon{ display:block; }
+html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after{
+    transition:background-color .3s ease, color .3s ease, border-color .3s ease !important;
+}
+
+/* ===================== DARK THEME ===================== */
+html[data-theme="dark"]{
+    color-scheme:dark;
+    --indigo:#818cf8; --violet:#a78bfa; --ink:#f3f4f6; --muted:#9ca3af;
+    --line:#2f3850; --soft:rgba(99,102,241,0.18); --card-line:#252d45;
+}
+html[data-theme="dark"] body{ background:#0b1020; color:#e5e7eb; }
+html[data-theme="dark"] .navbar{ background:rgba(11,16,32,0.88); }
+html[data-theme="dark"] .hamburger span{ background:#e5e7eb; }
+html[data-theme="dark"] .theme-toggle:hover{ color:#a5b4fc; }
+
+/* generated overrides */
+html[data-theme="dark"] body{ background:#151c30; color:#e5e7eb }
+html[data-theme="dark"] .navbar{ background:#151c30 }
+html[data-theme="dark"] .logo{ color:#f3f4f6 }
+html[data-theme="dark"] .logo span{ color:#a5b4fc }
+html[data-theme="dark"] .nav-menu a{ color:#b6bdd3 }
+html[data-theme="dark"] .nav-menu a:hover{ color:#a5b4fc }
+html[data-theme="dark"] .hero{ background:linear-gradient(135deg,#0f1629,#151c30) }
+html[data-theme="dark"] #name,
+html[data-theme="dark"] .hero-content h4{ color:#a5b4fc }
+html[data-theme="dark"] .hero-content p{ color:#9ca3af }
+html[data-theme="dark"] .section-header p{ color:#9ca3af }
+html[data-theme="dark"] .profile-links-section{ background:#151c30 }
+html[data-theme="dark"] .profile-link-card{ background:#151c30; color:#f3f4f6; border:1px solid #252d45 }
+html[data-theme="dark"] .services{ background:#0f1629 }
+html[data-theme="dark"] .service-card{ background:#151c30 }
+html[data-theme="dark"] .service-card p{ color:#9ca3af }
+html[data-theme="dark"] .service-card ul li i{ color:#a5b4fc }
+html[data-theme="dark"] .tab-btn{ background:rgba(99,102,241,0.16); color:#a5b4fc }
+html[data-theme="dark"] .project-card{ background:#151c30 }
+html[data-theme="dark"] .project-info p{ color:#9ca3af }
+html[data-theme="dark"] .project-tech span{ background:rgba(99,102,241,0.16); color:#a5b4fc }
+html[data-theme="dark"] .project-link{ color:#a5b4fc }
+html[data-theme="dark"] .about{ background:#0f1629 }
+html[data-theme="dark"] .about-text p{ color:#9ca3af }
+html[data-theme="dark"] .about-image .image-placeholder{ color:#a5b4fc }
+html[data-theme="dark"] .flow-card{ background:#151c30; border:1px solid #2f3850 }
+html[data-theme="dark"] .flow-icon{ background:rgba(99,102,241,0.16) }
+html[data-theme="dark"] .flow-icon i{ color:#a5b4fc }
+html[data-theme="dark"] .flow-card h4{ color:#f3f4f6 }
+html[data-theme="dark"] .flow-card p{ color:#9ca3af }
+html[data-theme="dark"] .flow-arrow{ color:#a5b4fc }
+html[data-theme="dark"] .stat h3{ color:#a5b4fc }
+html[data-theme="dark"] .stat p{ color:#9ca3af }
+html[data-theme="dark"] .skill-category{ background:#151c30 }
+html[data-theme="dark"] .skill-category ul li{ border-bottom:1px solid #252d45 }
+html[data-theme="dark"] .skill-category ul li i{ color:#a5b4fc }
+html[data-theme="dark"] .gallery-card img,
+html[data-theme="dark"] .gallery-card-Normal img{ background:#151c30 }
+@media(max-width:1100px){
+    html[data-theme="dark"] .nav-menu{ background:#151c30 }
+}
+html[data-theme="dark"] .comments-section{ background:#151c30 }
+html[data-theme="dark"] .comment-form input,
+html[data-theme="dark"] .comment-form textarea{ border:1px solid #2f3850 }
+html[data-theme="dark"] .hero{ background:radial-gradient(620px 320px at 88% 8%, rgba(124,58,237,0.14), transparent),
+        radial-gradient(520px 320px at 0% 100%, rgba(79,70,229,0.10), transparent),
+        #151c30 }
+html[data-theme="dark"] .btn-outline{ background:#151c30 }
+html[data-theme="dark"] .profile-link-card:hover{ border-color:#6366f1 }
+html[data-theme="dark"] .github i{ color:#f3f4f6 }
+html[data-theme="dark"] .x i{ color:#f3f4f6 }
+html[data-theme="dark"] .gallery-btn{ background:#151c30 }
+html[data-theme="dark"] .experience{ background:#0f1629 }
+html[data-theme="dark"] .timeline::before{ background:linear-gradient(#c7d2fe,#2a3350) }
+html[data-theme="dark"] .tl-dot{ background:#151c30 }
+html[data-theme="dark"] .tl-card{ background:#151c30 }
+html[data-theme="dark"] .ach-card{ background:#151c30 }
+html[data-theme="dark"] .contact{ background:#0f1629 }
+html[data-theme="dark"] .contact-grid .comment-form{ background:#151c30 }
+html[data-theme="dark"] #successMessage.ok,
+html[data-theme="dark"] #commentStatus.ok{ color:#34d399 }
+html[data-theme="dark"] #successMessage.err,
+html[data-theme="dark"] #commentStatus.err{ color:#f87171 }
+html[data-theme="dark"] .comment-list li{ background:#151c30 }
+html[data-theme="dark"] .c-reply{ color:#d1d5db }
+html[data-theme="dark"] dialog.detail{ background:#151c30 }
+html[data-theme="dark"] .detail-text{ color:#d1d5db }
+html[data-theme="dark"] .shot{ background:#0f1629 }
+
+/* hand-tuned */
+html[data-theme="dark"] .navbar{ background:rgba(11,16,32,0.88); box-shadow:none; }
+html[data-theme="dark"] .nav-menu a::after{ background:#818cf8; }
+html[data-theme="dark"] .btn:not(.btn-outline){ color:#fff; }
+html[data-theme="dark"] .hero-content h1{ color:#f3f4f6; }
+html[data-theme="dark"] #name{ color:#a5b4fc; }
+html[data-theme="dark"] input, html[data-theme="dark"] textarea, html[data-theme="dark"] select{ background:#0f1629; color:#e5e7eb; }
+html[data-theme="dark"] ::placeholder{ color:#6b7280; }
+html[data-theme="dark"] .project-card, html[data-theme="dark"] .service-card, html[data-theme="dark"] .tl-card, html[data-theme="dark"] .ach-card,
+html[data-theme="dark"] .skill-category, html[data-theme="dark"] .flow-card, html[data-theme="dark"] .comment-list li{ border-color:#252d45; box-shadow:none; }
+html[data-theme="dark"] dialog::backdrop{ background:rgba(2,6,23,0.7); }
+@media(max-width:1100px){
+    html[data-theme="dark"] .nav-menu{ background:#0b1020; box-shadow:0 10px 20px rgba(0,0,0,0.4); }
+}
+.skip-link{ position:absolute; left:12px; top:-60px; z-index:2000; background:#4f46e5; color:#fff; padding:10px 16px; border-radius:10px; text-decoration:none; font-weight:600; }
+.skip-link:focus{ top:12px; }
+
+/* single <h1> (SEO) */
+.hero-heading span{ display:block; }
+.hero-heading .hero-title{ margin-top:2px; }
+html[data-theme="light"]{ color-scheme:light; }
