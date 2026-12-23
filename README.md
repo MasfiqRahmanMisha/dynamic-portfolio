@@ -12,6 +12,9 @@ React লাগে না, build করতে হয় না। ফাইল�
 | `supabase-config.js` | Supabase-এর url ও key বসানোর জায়গা |
 | `supabase-setup.sql` | table, নিরাপত্তার নিয়ম আর ফাইলের বালতি একবারে বানায় |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | ট্যাবের ছোট `M` আইকন |
+| `theme.js` | Light/Dark মোড (পেজ আঁকার আগেই চলে, তাই ঝলকানি হয় না) |
+| `og-image.png` | Facebook/LinkedIn/WhatsApp-এ লিংক শেয়ার করলে যে ছবি দেখায় (1200x630) |
+| `sitemap.xml`, `robots.txt` | Google-কে সাইটের তথ্য দেয় |
 | `.github/workflows/keep-alive.yml` | project pause ঠেকানোর ছোট ping (ঐচ্ছিক) |
 
 ## আগে demo হিসেবে চালিয়ে দেখুন (Supabase ছাড়া)
@@ -88,3 +91,23 @@ Free project এক সপ্তাহ নিষ্ক্রিয় থাক�
 - Comment form-এ spam ঠেকানোর শুধু একটা ছোট অপেক্ষার সময় (browser-এ) আর লেখার মাপের সীমা আছে। বেশি spam এলে CAPTCHA লাগবে।
 - Contact form আগের মতোই FormSubmit দিয়ে আপনার Gmail-এ যায়। প্রথমবার activation email এলে confirm করুন।
 - সাইট খোলা থাকা অবস্থায় নতুন comment নিজে থেকে আসে না, পাতা reload করতে হয়।
+
+## Light / Dark মোড
+- প্রথমবার ভিজিটরের ফোন/কম্পিউটারের থিম অনুসরণ করে। নেভবারের চাঁদ/সূর্য বাটনে চাপলে নিজে বেছে নিতে পারে, পছন্দটা ওই ব্রাউজারে মনে থাকে।
+- Admin প্যানেলেও একই বাটন আছে।
+
+## SEO: ডোমেইন বসানো (একবারের কাজ)
+> এখন `https://masfiq-rahman-misha.vercel.app/` বসানো আছে। অন্য ডোমেইনে গেলে নিচের ধাপ আবার করুন।
+
+সাইট হোস্ট করে ডোমেইন পাওয়ার পর `YOUR-DOMAIN.com` লেখাটা **index.html, sitemap.xml, robots.txt**-এ নিজের ডোমেইন দিয়ে বদলান (VS Code-এ Ctrl+Shift+H → "Replace in Files")।
+উদাহরণ: `masfiq.vercel.app` হলে `https://YOUR-DOMAIN.com/` → `https://masfiq.vercel.app/`।
+
+তারপর:
+1. Google Search Console-এ সাইট যোগ করে `sitemap.xml` জমা দিন।
+2. শেয়ার প্রিভিউ দেখতে Facebook Sharing Debugger বা LinkedIn Post Inspector-এ লিংক দিন।
+
+জানা রাখুন:
+- Title, description, canonical, JSON-LD আপনি Admin > Profile বদলালে ব্রাউজারে নিজে আপডেট হয় (Google JavaScript চালায়, তাই ঠিক ধরে)। কিন্তু Facebook/WhatsApp/LinkedIn JavaScript চালায় না, তারা `index.html`-এর লেখা মান দেখে। Profile-এর নাম/পদবি বদলালে `index.html`-এর `<title>` আর `og:`/`twitter:` লাইনও হাতে বদলে নিন।
+- Projects, Experience ইত্যাদি JavaScript দিয়ে আসে। Google সাধারণত এগুলো পড়তে পারে, তবে নিশ্চিত নয়। এজন্য Search Console-এ "URL Inspection" দিয়ে দেখে নিন।
+- `og-image.png` সাধারণ ডিজাইনের ছবি। চাইলে নিজের ছবি/ডিজাইন দিয়ে একই নামে বদলে দিন।
+- `admin.html`-এ `noindex` আছে, তাই Google-এ আসবে না।
