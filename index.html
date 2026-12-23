@@ -1,10 +1,34 @@
-<!-- index.html -->
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Masfiq Rahman Misha</title>
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#ffffff">
+    <script src="theme.js"></script>
+
+    <!-- SEO: নিচের YOUR-DOMAIN.com নিজের ডোমেইন দিয়ে বদলাতে হবে (README দেখো) -->
+    <title>Masfiq Rahman Misha | Web Developer, UI Designer &amp; Graphic Designer</title>
+    <meta name="description" content="Portfolio of Masfiq Rahman Misha, a web developer, UI designer and graphic designer from Dhaka, Bangladesh. Browse projects, experience and achievements, or get in touch.">
+    <meta name="author" content="Masfiq Rahman Misha">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://masfiq-rahman-misha.vercel.app/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Masfiq Rahman Misha">
+    <meta property="og:title" content="Masfiq Rahman Misha | Web Developer, UI Designer &amp; Graphic Designer">
+    <meta property="og:description" content="Web developer, UI designer and graphic designer from Dhaka, Bangladesh. See my projects, experience and achievements.">
+    <meta property="og:url" content="https://masfiq-rahman-misha.vercel.app/">
+    <meta property="og:image" content="https://masfiq-rahman-misha.vercel.app/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Masfiq Rahman Misha, web developer and designer">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Masfiq Rahman Misha | Web Developer, UI Designer &amp; Graphic Designer">
+    <meta name="twitter:description" content="Web developer, UI designer and graphic designer from Dhaka, Bangladesh.">
+    <meta name="twitter:image" content="https://masfiq-rahman-misha.vercel.app/og-image.png">
+
+    <script type="application/ld+json" id="ldPerson">{"@context":"https://schema.org","@type":"Person","name":"Masfiq Rahman Misha","jobTitle":"Web Developer, UI Designer & Graphic Designer","url":"https://masfiq-rahman-misha.vercel.app/","address":{"@type":"PostalAddress","addressLocality":"Dhaka","addressCountry":"BD"},"sameAs":[]}</script>
 
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -13,6 +37,8 @@
     <link rel="stylesheet" href="style.css">
 
     <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
     <!-- Font Awesome -->
@@ -20,8 +46,9 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <!-- NAVBAR -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main">
         <div class="container nav-container">
 
             <a href="#home" class="logo" id="logo">Masfiq<span>.</span></a>
@@ -37,15 +64,19 @@
                 <li><a href="#contact">Contact</a></li>
             </ul>
 
-            <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+            <div class="nav-tools">
+                <span data-theme-slot></span>
+                <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
 
         </div>
     </nav>
 
+    <main id="main">
     <!-- HERO -->
     <section id="home" class="hero">
         <div class="container hero-container">
@@ -53,8 +84,7 @@
             <div class="hero-content">
                 <h4>Hello, I'm</h4>
 
-                <h1 id="name">Masfiq Rahman Misha</h1>
-                <h1 class="hero-title" id="heroTitle">Front-End Developer &amp; Designer</h1>
+                <h1 class="hero-heading"><span id="name">Masfiq Rahman Misha</span><span class="hero-title" id="heroTitle">Front-End Developer &amp; Designer</span></h1>
 
                 <p id="heroIntro"></p>
 
@@ -145,7 +175,7 @@
 
                 <div class="service-card">
                     <div class="service-icon canva-icon">
-                        <img src="images/Canva-logo.png" alt="Canva Logo">
+                        <img src="images/canva-logo.png" alt="Canva Logo">
                     </div>
                     <h3>Canva Design Solutions</h3>
                     <p>
@@ -264,8 +294,8 @@
             <!-- STATS -->
             <div class="stats">
                 <div class="stat"><h3>03+</h3><p>Years of Experience</p></div>
-                <div class="stat"><h3>05+</h3><p>Projects Completed</p></div>
-                <div class="stat"><h3>00</h3><p>Clients Served</p></div>
+                <div class="stat"><h3>14</h3><p>Projects Completed</p></div>
+                <div class="stat"><h3>2</h3><p>Clients Served</p></div>
             </div>
 
         </div>
@@ -365,6 +395,7 @@
 
         </div>
     </section>
+    </main>
 
     <!-- PROJECT DETAILS -->
     <dialog id="detailView" class="detail" aria-labelledby="detailTitle">
@@ -403,7 +434,7 @@
                 <p>
                     &copy; 2026 All rights reserved |
                     Designed by Masfiq |
-                    <a href="admin.html" class="admin-link">Admin</a>
+                    <a href="admin.html" class="admin-link" rel="nofollow">Admin</a>
                 </p>
             </div>
 
