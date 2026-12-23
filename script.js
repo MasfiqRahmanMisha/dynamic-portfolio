@@ -64,9 +64,51 @@
         );
     }
 
+    /* ---------- SEO (title, description, social tags, JSON-LD) ---------- */
+
+    function setMeta(sel, attr, val) {
+        var m = document.querySelector(sel);
+        if (m && val) m.setAttribute(attr, val);
+    }
+
+    function renderSeo(p) {
+        var title = p.name + (p.title ? ' | ' + p.title : '');
+        var desc = (p.intro || p.about || '').replace(/\s+/g, ' ').trim();
+        if (desc.length > 160) desc = desc.slice(0, 157).replace(/\s+\S*$/, '') + '...';
+        document.title = title;
+        setMeta('meta[name="description"]', 'content', desc);
+        setMeta('meta[name="author"]', 'content', p.name);
+        setMeta('meta[property="og:title"]', 'content', title);
+        setMeta('meta[name="twitter:title"]', 'content', title);
+        setMeta('meta[property="og:description"]', 'content', desc);
+        setMeta('meta[name="twitter:description"]', 'content', desc);
+        setMeta('meta[property="og:site_name"]', 'content', p.name);
+
+        // ডোমেইন: সাইট যেখানে চলছে সেখান থেকেই নেওয়া হয় (শুধু http/https হলে)
+        var base = null;
+        if (/^https?:$/.test(location.protocol)) base = location.origin + location.pathname.replace(/[^\/]*$/, '');
+        if (base) {
+            var link = document.querySelector('link[rel="canonical"]');
+            if (link) link.setAttribute('href', base);
+            setMeta('meta[property="og:url"]', 'content', base);
+        }
+
+        var ld = document.getElementById('ldPerson');
+        if (ld) {
+            var data = {
+                '@context': 'https://schema.org', '@type': 'Person',
+                name: p.name, jobTitle: p.title, description: desc,
+                address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
+                sameAs: socialList(p).map(function (x) { return x.url; }).filter(function (u) { return /^https?:\/\//.test(u); })
+            };
+            if (base) data.url = base;
+            ld.textContent = JSON.stringify(data);
+        }
+    }
+
     function renderProfile(p) {
         profile = p;
-        document.title = p.name;
+        renderSeo(p);
         $('#logo').replaceChildren(U.firstName(p.name), el('span', { text: '.' }));
         $('#name').textContent = p.name;
         $('#heroTitle').textContent = p.title;
