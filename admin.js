@@ -250,7 +250,7 @@
                 err.textContent = 'Sign in failed. ' + (e && e.message ? e.message : 'Check your email and password.');
             });
         });
-        app.replaceChildren(form);
+        app.replaceChildren(el('div', { class: 'login-tools' }, window.Theme ? window.Theme.button() : null), form);
     }
 
     /* ---------- shell ---------- */
@@ -283,7 +283,7 @@
             el('button', { type: 'button', onclick: function () { store.signOut().catch(fail); }, text: 'Sign out' }));
 
         app.replaceChildren(
-            el('div', { class: 'bar' }, el('strong', { text: 'Admin' }), nav),
+            el('div', { class: 'bar' }, el('strong', { text: 'Admin' }), el('div', { class: 'bar-right' }, nav, window.Theme ? window.Theme.button() : null)),
             store.mode === 'demo' && el('p', { class: 'banner', text: 'Demo mode: changes and uploaded files are saved only in this browser. Connect Supabase to publish them for every visitor.' }),
             content);
 
