@@ -107,3 +107,7 @@ html[data-theme="dark"] input, html[data-theme="dark"] textarea, html[data-theme
 .bar-right{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
 .tabs .theme-toggle{ padding:0; }
 html[data-theme="light"]{ color-scheme:light; }
+
+.check-field{ display:flex; align-items:center; gap:10px; }
+.check-field input{ width:18px; height:18px; margin:0; flex:none; }
+.check-field label{ margin:0; }
