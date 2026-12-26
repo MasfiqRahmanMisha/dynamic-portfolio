@@ -6,7 +6,9 @@
 
     var profile = window.SEED.profile;
     var projects = [];
-    var filter = 'full';
+    var filter = '';      // খালি = কোনো category বাছা নেই, pinned দেখায়
+    var expanded = false;
+    var PAGE = 4;
 
     /* ---------- MOBILE MENU + SMOOTH SCROLL ---------- */
 
@@ -180,54 +182,99 @@
         return tools.length > 0 && el('div', { class: 'project-tech' }, tools.map(function (x) { return el('span', { text: x }); }));
     }
 
-    function projectCard(p) {
-        return el('div', { class: 'project-card ' + p.category },
+    function projectCard(p, i) {
+        var card = el('div', { class: 'project-card enter ' + p.category },
             visual(p),
             el('div', { class: 'project-info' },
                 el('h3', { text: p.title }),
                 p.summary && el('p', { text: p.summary }),
-                toolChips(p),
                 el('div', { class: 'project-links' },
                     el('button', { type: 'button', class: 'project-link detail-btn', onclick: function () { openDetails(p); } }, el('i', { class: 'fas fa-circle-info', 'aria-hidden': 'true' }), ' Details'),
-                    U.isWeb(p.codeUrl) && el('a', { class: 'project-link', href: p.codeUrl, target: '_blank', rel: 'noopener noreferrer' }, el('i', { class: 'fab fa-github' }), ' View Code'),
-                    U.isPath(p.apkUrl)
-                        ? apkAnchor(p, 'project-link live', [el('i', { class: 'fab fa-android', 'aria-hidden': 'true' }), ' Download APK'])
-                        : (U.isWeb(p.link) && el('a', { class: 'project-link live', href: p.link, target: '_blank', rel: 'noopener noreferrer' }, el('i', { class: 'fas fa-external-link-alt' }), ' ' + (p.linkLabel || 'Live Demo'))))));
+                    U.isWeb(p.link) && el('a', { class: 'project-link live', href: p.link, target: '_blank', rel: 'noopener noreferrer' }, el('i', { class: 'fas fa-external-link-alt', 'aria-hidden': 'true' }), ' ' + (p.linkLabel || 'Live Demo')),
+                    U.isWeb(p.codeUrl) && el('a', { class: 'project-link', href: p.codeUrl, target: '_blank', rel: 'noopener noreferrer' }, el('i', { class: 'fab fa-github', 'aria-hidden': 'true' }), ' Code'),
+                    U.isPath(p.apkUrl) && apkAnchor(p, 'project-link live', [el('i', { class: 'fab fa-android', 'aria-hidden': 'true' }), ' APK']))));
+        card.style.setProperty('--i', String(i || 0));
+        return card;
     }
 
-    function galleryItem(p, list, index) {
-        return el('button', {
-            type: 'button',
-            class: (p.category === 'design' ? 'gallery-card-Normal' : 'gallery-card') + ' gallery-btn',
-            'aria-label': hasDetails(p) ? 'Open details of ' + p.title : 'View ' + p.title,
-            onclick: function () {
-                if (hasDetails(p)) openDetails(p);
-                else if (index >= 0) openViewer(list, index);
+    function isPinned(p) { return p.pinned === true || p.pinned === 'true'; }
+
+    // এই মুহূর্তে যে group-এর project দেখানো হচ্ছে (সব) আর তার প্রথম অংশ (শুরুতে যা দেখায়)
+    function scope() {
+        var label, all, first;
+        if (filter) {
+            all = projects.filter(function (p) { return p.category === filter; });
+            first = all.slice(0, PAGE);
+            label = CATS[filter] || filter;
+        } else {
+            var pins = projects.filter(isPinned);
+            if (pins.length) {
+                first = pins.slice(0, PAGE);
+                label = 'Pinned projects';
+            } else {
+                first = projects.slice(0, PAGE);
+                label = 'Latest projects';
             }
-        }, visual(p));
+            // "See more" চাপলে সব project, pinned আগে
+            all = first.concat(projects.filter(function (p) { return first.indexOf(p) < 0; }));
+        }
+        return { all: all, first: first, label: label };
     }
 
     function renderProjects() {
-        var shown = projects.filter(function (p) { return p.category === filter; });
+        var sc = scope();
         var view = $('#projectsView');
-        if (shown.length === 0) {
+        $('#projectsLabel').textContent = sc.label;
+        if (sc.all.length === 0) {
             view.replaceChildren(el('p', { class: 'empty', text: 'No projects here yet.' }));
             return;
         }
-        var gallery = filter === 'app' || filter === 'design';
-        var withImg = shown.filter(function (p) { return U.isPath(p.imageUrl); });
-        var list = withImg.map(function (p) { return { url: p.imageUrl, alt: p.title }; });
-        view.replaceChildren(el('div', { class: gallery ? 'gallery-grid' : 'projects-grid' },
-            shown.map(function (p) { return gallery ? galleryItem(p, list, withImg.indexOf(p)) : projectCard(p); })));
+        var grid = el('div', { class: 'projects-grid' });
+        var extra = sc.all.length - sc.first.length;
+        var btn = el('button', { type: 'button', class: 'see-more', 'aria-expanded': 'false' });
+        var wrap = el('div', { class: 'see-more-wrap' }, btn);
+
+        function paintBtn() {
+            btn.setAttribute('aria-expanded', String(expanded));
+            btn.replaceChildren(document.createTextNode(expanded ? 'Show less' : 'See more (' + extra + ')'), el('i', { class: 'fas fa-chevron-down', 'aria-hidden': 'true' }));
+            btn.classList.toggle('open', expanded);
+        }
+
+        sc.first.forEach(function (p, i) { grid.append(projectCard(p, i)); });
+        if (expanded) sc.all.slice(sc.first.length).forEach(function (p, i) { grid.append(projectCard(p, i)); });
+
+        btn.addEventListener('click', function () {
+            expanded = !expanded;
+            if (expanded) {
+                var firstNew = null;
+                sc.all.slice(sc.first.length).forEach(function (p, i) {
+                    var c = projectCard(p, i);
+                    c.classList.add('extra');
+                    if (!firstNew) firstNew = c;
+                    grid.append(c);
+                });
+            } else {
+                grid.querySelectorAll('.extra').forEach(function (c) { c.remove(); });
+                grid.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            }
+            paintBtn();
+        });
+
+        paintBtn();
+        view.replaceChildren(grid, extra > 0 ? wrap : null);
     }
 
+    // category বাটন: একবার চাপলে সেই category, আবার চাপলে বাছাই বাতিল (pinned-এ ফেরা)
     document.querySelectorAll('.tab-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
+            var same = filter === btn.dataset.filter;
+            filter = same ? '' : btn.dataset.filter;
+            expanded = false;
             document.querySelectorAll('.tab-btn').forEach(function (b) {
-                b.classList.toggle('active', b === btn);
-                b.setAttribute('aria-pressed', String(b === btn));
+                var on = b.dataset.filter === filter;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-pressed', String(on));
             });
-            filter = btn.dataset.filter;
             renderProjects();
         });
     });
