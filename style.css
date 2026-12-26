@@ -1341,3 +1341,37 @@ html[data-theme="dark"] dialog::backdrop{ background:rgba(2,6,23,0.7); }
 .hero-heading span{ display:block; }
 .hero-heading .hero-title{ margin-top:2px; }
 html[data-theme="light"]{ color-scheme:light; }
+
+
+/* ===================== PROJECTS: pinned view, 1:1 banners, see more ===================== */
+.projects-label{ text-align:center; color:var(--muted); font-size:14px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; margin:-26px 0 26px; min-height:1.2em; }
+.projects .projects-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.projects .project-card{ display:flex; flex-direction:column; border-radius:20px; }
+/* banner সবসময় 2:1 (চওড়া), card-এর উপরে */
+.projects .project-image{ width:100%; height:auto; aspect-ratio:2/1; }
+.projects .project-card img{ width:100%; height:auto; aspect-ratio:2/1; object-fit:cover; border-radius:0; display:block; }
+.projects .project-image i{ font-size:48px; }
+.projects .project-info{ padding:20px 22px 22px; display:flex; flex-direction:column; flex:1; min-width:0; }
+.projects .project-info h3{ font-size:19px; margin-bottom:8px; }
+.projects .project-info p{ font-size:14.5px; line-height:1.55; margin-bottom:16px; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.projects .project-links{ margin-top:auto; gap:6px 18px; font-size:14.5px; flex-wrap:wrap; }
+.projects .project-link{ background:none; border:0; padding:0; font:inherit; font-weight:600; cursor:pointer; }
+.projects .project-link:hover{ text-decoration:underline; }
+@media(max-width:700px){
+    .projects .projects-grid{ grid-template-columns:minmax(0,1fr); gap:18px; }
+}
+
+.project-card.enter{ animation:projIn .45s ease both; animation-delay:calc(var(--i, 0) * 70ms); }
+@keyframes projIn{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
+
+.see-more-wrap{ display:flex; justify-content:center; margin-top:36px; }
+.see-more{
+    display:inline-flex; align-items:center; gap:10px; cursor:pointer;
+    padding:12px 28px; border-radius:40px; font:inherit; font-weight:600;
+    background:transparent; color:var(--indigo); border:1px solid var(--indigo);
+    transition:background .25s, color .25s;
+}
+.see-more:hover{ background:var(--indigo); color:#fff; }
+.see-more i{ font-size:12px; transition:transform .3s ease; }
+.see-more.open i{ transform:rotate(180deg); }
+html[data-theme="dark"] .see-more:hover{ color:#0b1020; }
