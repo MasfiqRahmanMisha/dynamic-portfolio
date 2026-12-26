@@ -14,6 +14,7 @@
             fields: [
                 { k: 'title', l: 'Title', req: true },
                 { k: 'category', l: 'Category', type: 'select', options: CATS },
+                { k: 'pinned', l: 'Pin to the home view (the site shows up to 4 pinned projects first)', type: 'check' },
                 { k: 'summary', l: 'Short description (shown on the card)', type: 'textarea' },
                 { k: 'description', l: 'Full details (shown in the Details window)', type: 'textarea', rows: 6 },
                 { k: 'tools', l: 'Tools (comma separated)' },
@@ -27,7 +28,7 @@
                 { k: 'linkLabel', l: 'Demo button text (default: Live Demo)' }
             ],
             heading: function (d) { return d.title; },
-            sub: function (d) { return CATS[d.category] || d.category; }
+            sub: function (d) { return (CATS[d.category] || d.category) + (d.pinned === true ? ' | Pinned' : ''); }
         },
         experience: {
             title: 'Experience',
@@ -101,6 +102,15 @@
         ctx.get[f.k] = function () { return input.value.trim(); };
         ctx.set[f.k] = function (v) { input.value = v; };
         return el('div', { class: 'field' }, el('label', { for: id, text: f.l }), input);
+    }
+
+    function checkField(f, value, ctx) {
+        var id = nextId();
+        var input = el('input', { id: id, type: 'checkbox' });
+        input.checked = value === true;
+        ctx.get[f.k] = function () { return input.checked; };
+        ctx.set[f.k] = function (v) { input.checked = !!v; };
+        return el('div', { class: 'field check-field' }, input, el('label', { for: id, text: f.l }));
     }
 
     function categoryField(f, value, ctx) {
@@ -202,6 +212,7 @@
         if (f.type === 'file') return fileField(f, value, ctx);
         if (f.type === 'gallery') return galleryField(f, value, ctx);
         if (f.type === 'category') return categoryField(f, value, ctx);
+        if (f.type === 'check') return checkField(f, value, ctx);
         return textField(f, value, ctx);
     }
 
@@ -380,6 +391,13 @@
             e.preventDefault();
             if (ctx.busy > 0) { alert('Please wait for the upload to finish.'); return; }
             var old = editing;
+            if (name === 'projects' && sch.fields.some(function (f) { return f.k === 'pinned'; }) && ctx.get.pinned()) {
+                var others = cache.filter(function (d) { return d.pinned === true && (!old || d.id !== old.id); });
+                if (others.length >= 4) {
+                    alert('4 projects are already pinned (' + others.map(function (d) { return d.title; }).join(', ') + '). Edit one of them and untick "Pin" first.');
+                    return;
+                }
+            }
             var item = { id: old ? old.id : U.uid(), createdAt: old ? old.createdAt : Date.now() };
             sch.fields.forEach(function (f) { item[f.k] = ctx.get[f.k](); });
             store.saveItem(name, item).then(function () {
