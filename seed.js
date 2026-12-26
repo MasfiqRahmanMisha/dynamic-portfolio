@@ -7,6 +7,7 @@
   function p(category, title, imageUrl, rest) {
     n++;
     var o = { id: 'seed-p' + n, category: category, title: title, imageUrl: imageUrl, summary: '', tools: '', codeUrl: '', link: '', linkLabel: '', createdAt: 1000 - n };
+    if (n <= 4) o.pinned = true;
     for (var k in rest) o[k] = rest[k];
     return o;
   }
